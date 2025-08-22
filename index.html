@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green Timer — จับเวลา & สถิติ</title>
+  <meta name="description" content="แอพจับเวลาธีมสีเขียว พร้อมตารางสถิติ เก็บข้อมูลในเครื่องด้วย LocalStorage" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-decor">
+    <!-- Decorative multi-lobed leaf (stylized) top-right -->
+    <svg class="leaf leaf-tr" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="8" stroke-linecap="round">
+        <!-- 7 ellipses rotated around center to resemble a cannabis-like leaf -->
+        <ellipse cx="100" cy="100" rx="18" ry="74" transform="rotate(-60 100 100)" />
+        <ellipse cx="100" cy="100" rx="18" ry="80" transform="rotate(-35 100 100)" />
+        <ellipse cx="100" cy="100" rx="18" ry="86" transform="rotate(-12 100 100)" />
+        <ellipse cx="100" cy="100" rx="18" ry="92" transform="rotate(0 100 100)" />
+        <ellipse cx="100" cy="100" rx="18" ry="86" transform="rotate(12 100 100)" />
+        <ellipse cx="100" cy="100" rx="18" ry="80" transform="rotate(35 100 100)" />
+        <ellipse cx="100" cy="100" rx="18" ry="74" transform="rotate(60 100 100)" />
+      </g>
+    </svg>
+    <!-- Decorative leaf bottom-left -->
+    <svg class="leaf leaf-bl" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8" stroke-linecap="round">
+        <ellipse cx="100" cy="100" rx="16" ry="64" transform="rotate(-55 100 100)" />
+        <ellipse cx="100" cy="100" rx="16" ry="70" transform="rotate(-28 100 100)" />
+        <ellipse cx="100" cy="100" rx="16" ry="76" transform="rotate(0 100 100)" />
+        <ellipse cx="100" cy="100" rx="16" ry="70" transform="rotate(28 100 100)" />
+        <ellipse cx="100" cy="100" rx="16" ry="64" transform="rotate(55 100 100)" />
+      </g>
+    </svg>
+  </div>
+
+  <main class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round">
+              <ellipse cx="100" cy="100" rx="14" ry="58" transform="rotate(-50 100 100)" />
+              <ellipse cx="100" cy="100" rx="14" ry="72" transform="rotate(0 100 100)" />
+              <ellipse cx="100" cy="100" rx="14" ry="58" transform="rotate(50 100 100)" />
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h1>Green Timer</h1>
+          <p class="subtitle">จับเวลา • สถิติ • สีเขียวละมุน</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="timer-card" aria-label="ตัวจับเวลา">
+      <div class="time-display" id="display">00:00.00</div>
+
+      <div class="controls">
+        <button id="startPauseBtn" class="btn primary" aria-pressed="false">
+          <span class="icon" aria-hidden="true">▶</span>
+          <span class="label">เริ่ม</span>
+        </button>
+
+        <button id="saveBtn" class="btn success" disabled>
+          <span class="icon" aria-hidden="true">⏱</span>
+          <span class="label">บันทึกเวลา</span>
+        </button>
+
+        <button id="resetBtn" class="btn ghost" disabled>
+          <span class="icon" aria-hidden="true">↺</span>
+          <span class="label">รีเซ็ต</span>
+        </button>
+      </div>
+
+      <div class="summary" role="region" aria-label="สรุปสถิติ">
+        <div class="chip">
+          <div class="chip-title">ดีที่สุด</div>
+          <div class="chip-value" id="best">—</div>
+        </div>
+        <div class="chip">
+          <div class="chip-title">ค่าเฉลี่ย</div>
+          <div class="chip-value" id="avg">—</div>
+        </div>
+        <div class="chip">
+          <div class="chip-title">จำนวนรอบ</div>
+          <div class="chip-value" id="count">0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-card" aria-label="ตารางสถิติ">
+      <div class="table-head">
+        <h2>สถิติที่บันทึก</h2>
+        <div class="table-actions">
+          <button id="exportBtn" class="btn small">ส่งออก .CSV</button>
+          <button id="clearBtn" class="btn small danger">ล้างสถิติ</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:72px;">#</th>
+              <th>เวลา</th>
+              <th>บันทึกเมื่อ</th>
+              <th style="width:72px;">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="rows">
+            <!-- rows render here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>ข้อมูลสถิติถูกเก็บไว้ในอุปกรณ์ของคุณ (LocalStorage) — ลบแอพหรือเคลียร์เบราว์เซอร์อาจทำให้ข้อมูลหาย</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
